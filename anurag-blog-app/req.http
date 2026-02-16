@@ -1,0 +1,108 @@
+### User Register
+POST http://localhost:4000/user-api/users
+Content-Type: application/json
+
+{
+  "firstName": "Anurag",
+  "lastName": "Sharma",
+  "email": "anurag.user@example.com",
+  "password": "User@12345",
+  "profileImageUrl": "https://example.com/avatars/user.png"
+}
+
+### User Login
+POST http://localhost:4000/user-api/authenticate
+Content-Type: application/json
+
+{
+  "email": "anurag.user@example.com",
+  "password": "User@12345",
+  "role":"USER"
+}
+
+### Author Register
+POST http://localhost:4000/author-api/users
+Content-Type: application/json
+
+{
+  "firstName": "Vikas",
+  "lastName": "Author",
+  "email": "vikas.author@example.com",
+  "password": "Author@12345",
+  "profileImageUrl": "https://example.com/avatars/author.png"
+}
+
+
+### Author Register
+POST http://localhost:4000/author-api/users
+Content-Type: application/json
+
+{
+  "firstName": "test",
+  "lastName": "Author",
+  "email": "test.author@example.com",
+  "password": "testauthor",
+  "profileImageUrl": "https://example.com/avatars/author.png"
+}
+
+### Author Login
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{
+  "email": "vikas.author@example.com",
+  "password": "Author@12345",
+  "role":"AUTHOR"
+}
+
+
+
+### Create article (AUTHOR)
+POST http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+  "author":"6989799b7013502767d3f82b",
+  "title":"test2 article",
+  "category":"programming",
+  "content":"content of test2 article"
+}
+
+
+
+###Read articles of a author
+GET http://localhost:4000/author-api/articles/698aa6440b364d67b119f9b1
+
+
+
+### Update article (AUTHOR)
+PUT http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+  "author":"6989799b7013502767d3f82b",
+  "articleId":"698981d2b54ba14743e2e94a",
+  "title":"test2 article updated",
+  "category":"programming",
+  "content":"content of test2 article updated"
+}
+
+
+
+### Logout
+GET http://localhost:4000/common-api/logout
+
+### block
+PUT http://localhost:4000/admin-api/block-user/698ac0803b4b9c4fdf1e2ee8
+
+### unblock
+PUT http://localhost:4000/admin-api/unblock-user/698ac0803b4b9c4fdf1e2ee8
+### chage
+PUT http://localhost:4000/common-api/change-password
+Content-Type:application/json
+
+{
+  "email":"anurag.user@example.com",
+  "currentPassword":"User@12345",
+  "newPassword":"anand"
+}
